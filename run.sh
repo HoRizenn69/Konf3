@@ -28,10 +28,12 @@ fi
 
 if [[ $# -eq 0 ]]; then
   "$PY" -m pytest tests -q
-elif [[ "$1" =~ ^(1|2|all)$ ]]; then
+elif [[ "$1" =~ ^([1-5]|all)$ ]]; then
   stage="$1"
   shift
-  "$PY" -m src.main --stage "$stage" "$@"
+  export PYTHONUNBUFFERED=1
+  "$PY" -u -m src.cli --stage "$stage" "$@"
 else
-  "$PY" -m src.main "$@"
+  echo "Usage: $0 [1|2|3|4|5|all] args..." >&2
+  exit 1
 fi
